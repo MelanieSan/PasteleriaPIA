@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="PasteleriaPIA.Views.MenuProductos"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:PasteleriaPIA.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+	<!--<StackPanel>-->
+	<Grid Background="#FFF9F9F9" Padding="20">
+
+		<!-- Título -->
+		<TextBlock Text="Pasteleria Shely"
+                   FontSize="30"
+                   FontWeight="Bold"
+                   Margin="0,0,0,20"
+                   HorizontalAlignment="Center"/>
+		
+		<TextBlock Text="Catálogo de Productos"
+						   FontSize="26"
+						   FontWeight="Bold"
+						   Margin="0,0,0,20"
+						   HorizontalAlignment="Center"/>
+		
+		<!-- Lista de productos -->
+		<ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,60,0,0">
+			<ItemsControl ItemsSource="{x:Bind Productos}">
+				<ItemsControl.ItemsPanel>
+					<ItemsPanelTemplate>
+						<WrapGrid Orientation="Horizontal"
+                                  MaximumRowsOrColumns="3"
+                                  ItemWidth="250"
+                                  ItemHeight="350"/>
+					</ItemsPanelTemplate>
+				</ItemsControl.ItemsPanel>
+
+				<ItemsControl.ItemTemplate>
+					<DataTemplate x:DataType="local:Producto">
+						<Border BorderBrush="#DDD" BorderThickness="1" CornerRadius="10" Padding="10" Margin="10">
+							<StackPanel>
+								<Image Source="{x:Bind Imagen}" Height="150" Stretch="UniformToFill" Margin="0,0,0,10"/>
+								<TextBlock Text="{x:Bind Nombre}" FontSize="18" FontWeight="Bold"/>
+								<TextBlock Text="Precio:" Foreground="Gray"/>
+                                <TextBlock Text="{x:Bind PrecioTexto}" Foreground="Black" FontSize="14" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{x:Bind StockTexto}" Foreground="DarkGray" FontSize="13" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{x:Bind Precio, Mode=OneWay}"/>
+								<TextBlock Text="Tipo:" Foreground="Gray"/>
+								<TextBlock Text="{x:Bind Tipo}"/>
+								<TextBlock Text="Stock:" Foreground="Gray"/>
+								<TextBlock Text="{x:Bind Stock}"/>
+							</StackPanel>
+						</Border>
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+		</ScrollViewer>
+	</Grid>
+	<!--</StackPanel>-->
+	
+</Page>
+

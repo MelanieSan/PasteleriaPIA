@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "PasteleriaPIA (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "PasteleriaPIA (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

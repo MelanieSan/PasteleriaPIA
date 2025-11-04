@@ -1,0 +1,25 @@
+<Page
+    x:Class="PasteleriaPIA.LoginEmpleado"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:PasteleriaPIA"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Background="Beige">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="300" Spacing="10">
+
+            <TextBlock Text="Acceso Empleado" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Foreground="Black"/>
+
+            <TextBlock Text="User:" Foreground="Black"/>
+            <TextBox x:Name="EmpleadoUser" Height="30" Background="LightGray"/>
+
+            <TextBlock Text="Password:" Foreground="Black"/>
+            <PasswordBox x:Name="EmpleadoPass" Height="30" Background="LightGray"/>
+
+            <Button Content="Ingresar" Click="BtnEmpleadoLogin_Click" Background="Black" Foreground="White" Height="35"/>
+        </StackPanel>
+    </Grid>
+</Page>
+

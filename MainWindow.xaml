@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="PasteleriaPIA.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:PasteleriaPIA"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="PasteleriaPIA">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid Background="Bisque">
+
+        <!-- 🟡 LOGIN -->
+        <StackPanel x:Name="LoginPanel"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Width="300"
+                    Spacing="10">
+
+            <TextBlock Text="Login"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,20"
+                       Foreground="Black"/>
+
+            <TextBlock Text="User:" Foreground="Black" HorizontalAlignment="Center"/>
+            <TextBox x:Name="UserTextBox" Height="30" Background="Gray"/>
+
+            <TextBlock Text="Password:" Foreground="Black" HorizontalAlignment="Center"/>
+            <PasswordBox x:Name="PasswordBox" Height="30" Background="Gray"/>
+
+            <Button x:Name="LoginButton"
+                    Content="Login"
+                    Height="35"
+                    Margin="0,20,0,0"
+                    Click="LoginButton_Click"
+                    Background="Black"
+                    Foreground="White"
+                    HorizontalAlignment="Center"/>
+
+            <TextBlock Text="Acceder como empleado"
+                       Foreground="Blue"
+                       HorizontalAlignment="Center"
+                       Margin="0,5,0,0"
+                       Tapped="AccederEmpleado_Tapped"
+                       TextDecorations="Underline"/>
+        </StackPanel>
+
+        <!-- 🟢 MENÚ DE PRODUCTOS (oculto al iniciar) -->
+        <ScrollViewer x:Name="MenuProductos"
+                      Visibility="Collapsed"
+                      Margin="20">
+            <ItemsControl ItemsSource="{x:Bind Productos}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapGrid Orientation="Horizontal"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  MaximumRowsOrColumns="2"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="local:Producto">
+                        <StackPanel Orientation="Vertical"
+                                    HorizontalAlignment="Center"
+                                    Margin="15">
+                            <Image Source="{x:Bind Imagen}"
+                                   Width="150"
+                                   Height="150"
+                                   Stretch="UniformToFill"/>
+                            <TextBlock Text="{x:Bind Nombre}"
+                                       Foreground="Black"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,8,0,0"/>
+                            <TextBlock Text="{x:Bind Tipo}"
+                                       Foreground="Gray"
+                                       FontSize="14"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="{x:Bind Precio, Mode=OneWay, StringFormat='${0}'}"
+                                       Foreground="Black"
+                                       FontSize="14"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="{x:Bind Stock, Mode=OneWay, StringFormat='Stock: {0}'}"
+                                       Foreground="DarkGray"
+                                       FontSize="13"
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- 🔵 FRAME PARA CONTENIDO OPCIONAL -->
+        <Frame x:Name="ContentPge" Margin="150,0,0,0" Visibility="Collapsed"/>
+    </Grid>
+</Window>
